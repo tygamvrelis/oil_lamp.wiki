@@ -27,7 +27,7 @@ The form of the playback command is identical when working with .dat and .wav fi
 ```Bash
 python3 lamp.py --playback=filename
 ```
-However there is one counter-intuitive thing about playing back .wav files: since there are separate files for the outer and inner angle waveforms, which filename do you use? The answer is neither. Since the filename of these is identical up to the suffix "_outer" or "_inner", we simply use the identical part as the filename. To make this clear, consider the following example.
+However there is one counter-intuitive thing about playing back .wav files: since there are separate files for the outer and inner angle waveforms, which filename do you use? The answer is neither. Since the filename of these is identical up to the suffix "_outer" or "_inner", the chosen convention is to use the identical part as the filename. To make this clear, consider the following example.
 
 Example:
 
