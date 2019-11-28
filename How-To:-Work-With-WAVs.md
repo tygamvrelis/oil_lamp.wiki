@@ -1,5 +1,5 @@
 # Introduction
-This page walks through the process of transforming motion data to and from audio waveforms (.wav), which can be easily manipulated in audio editing software, such as Adobe Audacity. We begin with an overview the implementation, then dive into how to use the python program lamp.py to accomplish our needs.
+This page walks through the process of transforming motion data to and from audio waveforms (.wav), which can be easily manipulated in audio editing software, such as Adobe Audacity. We begin by diving into how to use the python program lamp.py to accomplish this translation, and end with an overview the implementation of these features.
 
 # Required tools
 - Python 3 with the following libraries:
