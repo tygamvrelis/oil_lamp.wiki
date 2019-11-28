@@ -5,13 +5,53 @@ This page walks through the process of transforming motion data to and from audi
 - Python 3 with the following libraries:
 TODO
 
-# Under the Hood
+# Using the Python script lamp.py
+For the following section, open up a terminal and navigate to oil_lamp/pc on your computer.
+
+## How to translate .dat to .wav
+The form of the command to accomplish this translation is as follows:
+```Bash
+python3 lamp.py --analyze=filename --make_wav=True
+```
+Where `filename` is the name of the **.dat** file, relative to **oil_lamp/pc/data**.
+
+Example:
+```Bash
+python3 lamp.py --analyze=oct_13_2019\lamp_data_0.dat --make_wav=True
+```
+
+This will produce 2 files in oil_lamp/pc/data/oct_13_2019 called lamp_data_0_outer.wav and lamp_data_0_inner.wav
+
+## How to use a .wav for playback
+The form of the playback command is identical when working with .dat and .wav files; lamp.py detects the file extension and changes its behaviour appropriately:
+```Bash
+python3 lamp.py --playback=filename
+```
+However there is one counter-intuitive thing about playing back .wav files: since there are separate files for the outer and inner angle waveforms, which filename do you use? The answer is neither. Since the filename of these is identical up to the suffix "_outer" or "_inner", we simply use the identical part as the filename. To make this clear, consider the following example.
+
+Example:
+
+WAV Files:
+- oil_lamp/pc/data/oct_13_2019/lamp_data_0_outer.wav
+- oil_lamp/pc/data/oct_13_2019/lamp_data_0_inner.wav
+
+Notice how the root "oct_13_2019/lamp_data_0" is identical. This means we should use the file name "oct_13_2019/lamp-data_0.wav".
+
+Command used:
+```Bash
+python3 lamp.py --playback=oct_13_2019/lamp_data_0.wav
+```
+
+# How to calibrate a recording
+TODO (go over split and set baseline commands)
+
+# Under the Hood (Optional)
 The python program lamp.py is a jack of all trades for this project: it handles data storage for recording, angle estimation and streaming for playback, analysis of recorded waveforms (including animations!) and so on. Here we will go over its ability to work with WAV representations of the angle data.
 
 When out in the field, our equipment records 12 channels of raw data to a ".dat" file. These 12 channels are the acceleration and angular velocity along the x, y and z axes for both the base and lamp IMU.
 
 ## How does playback work for.dat files?
-Assuming a .dat file is used for playback, the first step that lamp.py performs is loading this .dat file from the hard disk into RAM—this might take a while for long recordings! Next, the raw data is used to estimate the pitch and roll angles for the lamp. Finally, these angles are sent to the microcontroller, which communicates with the servos to realize the motion.
+Assuming a .dat file is used for playback, the first step that lamp.py performs is loading this .dat file from the hard disk into RAM—this might take a while for long recordings! Next, the data is calibrated using the constants in settings.ini (which are set via a baseline recording). Next, the raw data is used to estimate the pitch and roll angles for the lamp. Finally, these angles are sent to the microcontroller, which communicates with the servos to realize the motion.
 
 Here's what playback might look like for a .dat file:
 
@@ -27,6 +67,7 @@ D:\GitHub\oil_lamp\pc>python3 lamp.py --playback=oct_13_2019\lamp_data_0.dat
 16.44.05.320492 Attempting connection to embedded
 16.44.05.325536         Port: COM15
 16.44.05.326477         Baud rate: 115200
+...
 ```
 
 ## How do we make a .wav from a .dat?
@@ -45,13 +86,18 @@ This new sequence of amplitudes is then written to the .wav file, and it's good 
 Note that separate .wav files are produced for the pitch and roll angle waveforms (also called outer and inner).
 
 ## How does playback work for .wav files?
-First we load two .wav files from the disk: one for the outer angles and one for the inner angles. We then downsample the waveform back down to 100 Hz. Playback then proceeds the same as for .dat files (send angles to microcontroller forever).
+First we load two .wav files from the disk: one for the outer angles and one for the inner angles. We then downsample the waveform back down to 100 Hz. Playback then proceeds the same as for .dat files (send angles to microcontroller forever). The messages displayed will be slightly different than in the .dat case, since for the .wav case 2 files need to be loaded instead of 1, and there is no calibration or interpolation.
 
-# How to translate .dat to .wav
-TODO
-
-# How to use a .wav for playback
-TODO
-
-# How to calibrate a recording
-TODO (go over split and set baseline commands)
+```
+D:\GitHub\oil_lamp\pc>python3 lamp.py --playback=oct_13_2019\lamp_data_0.wav
+17.40.22.306985 Starting PC-side application
+17.40.22.308981 Starting playback
+17.40.22.308981 Loading data files:
+17.40.22.311975         D:\GitHub\oil_lamp\pc\data\oct_13_2019\lamp_data_0_outer.wav
+17.40.22.312971         D:\GitHub\oil_lamp\pc\data\oct_13_2019\lamp_data_0_inner.wav
+...
+17.40.22.342203 Attempting connection to embedded
+17.40.22.347401         Port: COM15
+17.40.22.348769         Baud rate: 115200
+...
+```
