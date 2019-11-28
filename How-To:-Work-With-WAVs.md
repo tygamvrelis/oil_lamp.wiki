@@ -43,7 +43,55 @@ python3 lamp.py --playback=oct_13_2019/lamp_data_0.wav
 ```
 
 # How to calibrate a recording
-TODO (go over split and set baseline commands)
+There are two steps to calibration:
+1. Computing calibration constants given a baseline recording
+2. Extracting a subset of a larger recording to use as a baseline
+
+## 1. Computing calibration constants
+If we run `python3 lamp.py --help` we will notice the following description for the `set_baseline` command:
+```
+  --set_baseline SET_BASELINE
+                        Specifies a file to use for generating calibration
+                        offsets. This can be used to account for the IMUs
+                        being mounted at angles relative to the lamp and base
+```
+At the moment, we can only set the baseline based on a .dat file (as opposed to .wav).
+
+Example:
+
+Suppose we have a file at oil_lamp/pc/data/baseline.dat. This file should capture the steady-state conditions of the recording environment (at rest; no motion). The command to update the calibration constants as per this baseline recording would be:
+
+```
+python3 lamp.py --set_baseline=baseline.dat
+```
+Note that the file name is relative to oil_lamp/pc/data. Running this command will update oil_lamp/pc/settings.ini with the new calibration constants, as well as the time at which the new baseline was computed and the name of the file it was calculated from.
+
+## 2. Extracting a subset of a larger recording
+Suppose that for whatever reason we did not record a good baseline prior to doing our main recordings, but we do have some segments of our main recordings that are fairly steady and could therefore act as baselines. For this purpose, we have the `--file_slice` command:
+
+```
+python3 lamp.py --file_slice=filename,starttime,stoptime
+```
+
+This command has 3 arguments:
+1. The name of the file to split, relative to oil_lamp/pc/data
+2. The time at which to start the slice, specified in seconds relative to the beginning of the recording. Must be >= 0
+3. The time at which to end the slice, specified in seconds relative to the beginning of the recording. Must not exceed the duration of the recording; if so, an error message will be displayed that tells you the max length of the recording
+
+Example:
+```
+python3 lamp.py --file_slice=oct_13_2019\lamp_data_0.dat,360,370
+```
+
+This will produce the following messages:
+```
+D:GitHub\oil_lamp\pc>python3 lamp.py --file_slice=oct_13_2019\lamp_data_0.dat,360,370
+18.05.34.623210 Starting PC-side application
+18.05.34.627199 Attempting to open data D:\GitHub\oil_lamp\pc\data\oct_13_2019\lamp_data_0.dat
+18.05.35.855912 Saved split data to D:\GitHub\oil_lamp\pc\data\oct_13_2019\lamp_data_0_slice360.00to370.00.dat
+```
+
+See the previous section for how to use this new file as a baseline.
 
 # Under the Hood (Optional)
 The python program lamp.py is a jack of all trades for this project: it handles data storage for recording, angle estimation and streaming for playback, analysis of recorded waveforms (including animations!) and so on. Here we will go over its ability to work with WAV representations of the angle data.
