@@ -41,7 +41,7 @@ WAV Files:
 - oil_lamp/pc/data/oct_13_2019/lamp_data_0_outer.wav
 - oil_lamp/pc/data/oct_13_2019/lamp_data_0_inner.wav
 
-Notice how the root "oct_13_2019/lamp_data_0" is identical. This means we should use the file name "oct_13_2019/lamp-data_0.wav".
+Notice how the root "oct_13_2019/lamp_data_0" is identical. This means we should use the file name "oct_13_2019/lamp_data_0.wav".
 
 Command used:
 ```Bash
