@@ -48,6 +48,11 @@ Command used:
 python3 lamp.py --playback=oct_13_2019/lamp_data_0.wav
 ```
 
+# Editing .wav files
+The .wav files produced by the above procedure can be edited in your favourite respectable audio editing software. :)
+However, one thing to be wary of is that you must save the .wav files using the format "WAV 16-bit signed PCM", otherwise you will not be able to play them back using lamp.py.
+
+
 # How to calibrate a recording
 There are two steps to calibration:
 1. Computing calibration constants given a baseline recording
