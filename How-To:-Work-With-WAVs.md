@@ -25,8 +25,19 @@ Example:
 ```Bash
 python3 lamp.py --analyze=oct_13_2019\lamp_data_0.dat --make_wav=True
 ```
-
 This will produce 2 files in oil_lamp/pc/data/oct_13_2019 called lamp_data_0_outer.wav and lamp_data_0_inner.wav
+
+## How to translate .csv to .wav
+The `--csv2wav` command converts simulated data (.csv) into audio files (.wav) for playback. The form is as follows:
+```Bash
+python3 lamp.py --csv2wav=filename
+```
+Where `filename` is the name of the **.csv** file, relative to **oil_lamp/pc/data**.
+
+Example:
+```Bash
+python3 lamp.py --csv2wav=simulation1/simlog1.csv
+```
 
 ## How to use a .wav for playback
 The form of the playback command is identical when working with .dat and .wav files; lamp.py detects the file extension and changes its behaviour appropriately:
