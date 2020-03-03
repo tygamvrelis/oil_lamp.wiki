@@ -1,6 +1,6 @@
 Welcome to the oil_lamp wiki!
 
-Common Linux commands:
+# Useful Linux commands
 
 List processes:
 ```Bash
